@@ -10,6 +10,7 @@ class MpesaClient:
         self.consumer_secret = settings.DARAJA_CONSUMER_SECRET
         self.shortcode = settings.DARAJA_SHORTCODE
         self.passkey = settings.DARAJA_PASSKEY
+        self.callback_url = settings.DARAJA_CALLBACK_URL
         self.base_url = "https://sandbox.safaricom.co.ke"
 
     def get_access_token(self):
@@ -52,7 +53,7 @@ class MpesaClient:
             "Content-Type": "application/json"
         }
         
-        callback_url = "https://example.com/callback"
+        callback_url = self.callback_url if self.callback_url else "https://example.com/callback"
         
         payload = {
             "BusinessShortCode": self.shortcode,
